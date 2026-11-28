@@ -15,6 +15,20 @@
     };
   };
 
+  # GPTfDisk: Repairs GPT partitions
+  config.modules."gptfdisk" = {
+    tags = [ "basic-setup" ];
+    attr.packageChannel = pkgs-bundle.stable;
+    setup = { attr }: {
+      nixos = { # (NixOS Module)
+        # Install
+        config.environment.systemPackages = with attr.packageChannel; [
+          gptfdisk
+        ];
+      };
+    };
+  };
+
   # GSmartControl: Disk health inspection tool
   config.modules."gsmartcontrol" = {
     tags = [ "basic-setup" ];
